@@ -1,0 +1,29 @@
+"""Entry for make.fun's The Houseplant's Complaint, One Line.
+
+Writes one line (at most 140 characters, at most 20 words) to
+/output/entry.txt: a thirsty houseplant's deadpan text to its owner
+after a week without water. Standard library only; deterministic.
+"""
+
+import os
+
+LINE = (
+    "Seven days, no water, and you've somehow managed to kill a plant "
+    "that survives deserts."
+)
+
+OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+
+
+def main() -> None:
+    # The gate accepts 1..140 characters of UTF-8 text, one line.
+    assert 1 <= len(LINE) <= 140, len(LINE)
+    assert len(LINE.split()) <= 20, len(LINE.split())
+    assert "\n" not in LINE, "entry must be a single line"
+    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    with open(os.path.join(OUTPUT_DIR, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(LINE + "\n")
+
+
+if __name__ == "__main__":
+    main()
